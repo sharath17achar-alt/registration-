@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration — Sharath MN</title>
+
+  <style>
+    :root{
+      --bg1:#4f46e5;
+      --bg2:#ec4899;
+      --bg3:#22c55e;
+      --card:rgba(255,255,255,0.96);
+      --muted:#6b7280;
+      --text:#0f1724;
+      --accent:#3b82f6;
+      --accent-2:#a855f7;
+      --success:#16a34a;
+
+      --maxw:1100px;
+      --radius:18px;
+      --ff:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background:
+        radial-gradient(circle at 0% 0%,rgba(59,130,246,0.5),transparent 55%),
+        radial-gradient(circle at 100% 0%,rgba(236,72,153,0.5),transparent 55%),
+        radial-gradient(circle at 50% 100%,rgba(34,197,94,0.45),transparent 55%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 30%,rgba(255,255,255,0.16),transparent 55%),
+        radial-gradient(circle at 80% 70%,rgba(15,23,42,0.35),transparent 60%);
+      mix-blend-mode:soft-light;
+      pointer-events:none;
+      animation:floatBg 18s ease-in-out infinite alternate;
+      z-index:-1;
+    }
+    @keyframes floatBg{
+      0%{transform:translate3d(0,0,0) scale(1)}
+      100%{transform:translate3d(-20px,20px,0) scale(1.04)}
+    }
+
+    .container{
+      width:calc(100% - 40px);
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:20px 0 32px;
+    }
+
+    /* Header */
+    .reg-header{
+      padding:14px 0;
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:blur(22px);
+      background:linear-gradient(135deg,rgba(15,23,42,0.72),rgba(15,23,42,0.3));
+      border-bottom:1px solid rgba(148,163,184,0.25);
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      text-decoration:none;
+      color:#e5e7eb;
+    }
+    .logo{
+      font-weight:900;
+      font-size:1.25rem;
+      background:linear-gradient(135deg,#e5e7eb,#f97316);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      letter-spacing:0.05em;
+    }
+    .sub{
+      font-size:0.8rem;
+      color:#cbd5f5;
+      margin-top:4px;
+    }
+
+    /* Layout */
+    .reg-hero{padding:26px 0}
+    .reg-grid{
+      display:grid;
+      grid-template-columns:minmax(0,380px) minmax(0,1fr);
+      gap:26px;
+      align-items:start;
+    }
+
+    /* Cards */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:
+        0 18px 55px rgba(15,23,42,0.45),
+        0 0 0 1px rgba(255,255,255,0.25);
+      padding:22px 22px 20px;
+      backdrop-filter:blur(24px);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:conic-gradient(from 200deg,
+        rgba(59,130,246,0.35),
+        rgba(236,72,153,0.35),
+        rgba(34,197,94,0.35),
+        rgba(59,130,246,0.35));
+      opacity:0;
+      transition:opacity .6s ease;
+      z-index:-1;
+    }
+    .card:hover::before{opacity:0.22}
+
+    .intro-card h1{
+      margin:0 0 10px 0;
+      font-size:1.65rem;
+      letter-spacing:-0.03em;
+      background:linear-gradient(135deg,#0f172a,#111827);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .muted{color:var(--muted)}
+    .tips{
+      margin:14px 0 0 18px;
+      padding:0;
+      color:#374151;
+    }
+    .tips li{
+      margin:6px 0;
+      font-size:0.95rem;
+    }
+    .tips li::marker{color:var(--accent)}
+    .required{color:#f97316;font-weight:800}
+
+    /* Form */
+    .form-card{
+      display:grid;
+      gap:14px;
+      background:linear-gradient(145deg,rgba(255,255,255,0.98),rgba(239,246,255,0.98));
+    }
+    .field{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      margin-bottom:4px;
+    }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="password"],
+    .field input[type="date"],
+    .field select,
+    .field input[type="file"]{
+      width:100%;
+      padding:13px 14px;
+      border-radius:12px;
+      border:1px solid rgba(148,163,184,0.55);
+      background:linear-gradient(180deg,#f9fafb,#ffffff);
+      font-size:0.95rem;
+      outline:none;
+      transition:box-shadow .16s ease,border-color .16s ease,transform .08s ease,background .18s ease;
+      color:#0f172a;
+    }
+    .field input::placeholder{color:transparent}
+
+    .field label{
+      position:absolute;
+      left:14px;
+      top:12px;
+      font-size:0.86rem;
+      color:var(--muted);
+      pointer-events:none;
+      transition:transform .18s ease,font-size .12s ease,top .18s ease,color .18s ease;
+      padding:0 6px;
+      background:linear-gradient(135deg,#ffffff,#e5edff);
+      border-radius:999px;
+    }
+    .select-label{
+      position:absolute;
+      left:14px;
+      top:12px;
+      font-size:0.86rem;
+      color:var(--muted);
+      pointer-events:none;
+      transition:transform .18s ease,font-size .12s ease,top .18s ease,color .18s ease;
+      padding:0 6px;
+      background:linear-gradient(135deg,#ffffff,#e5edff);
+      border-radius:999px;
+    }
+
+    /* float labels */
+    .field input:focus + label,
+    .field input:not(:placeholder-shown) + label,
+    .field input[type="date"]:valid + label,
+    .field select:focus + .select-label,
+    .field select:not([value=""]) + .select-label,
+    .file-field input[type="file"] + label{
+      transform:translateY(-26px);
+      font-size:0.75rem;
+      color:var(--accent-2);
+      top:8px;
+      box-shadow:0 0 0 1px rgba(129,140,248,0.5);
+    }
+
+    .field-hint{
+      font-size:0.8rem;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    .row.two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .file-field input[type="file"]{
+      padding:10px;
+      border-style:dashed;
+      border-color:rgba(37,99,235,0.25);
+      background:rgba(255,255,255,0.95);
+    }
+
+    /* focus states */
+    .field input:focus,
+    .field select:focus{
+      box-shadow:0 0 0 1px rgba(129,140,248,0.85),0 12px 25px rgba(15,23,42,0.22);
+      border-color:transparent;
+      transform:translateY(-1px);
+      background:linear-gradient(180deg,#fdfcff,#eef2ff);
+    }
+
+    /* Radios */
+    .fieldset-inline{
+      border:none;
+      padding:0;
+      margin:6px 0 0 0;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+    .fieldset-inline legend{
+      font-weight:800;
+      margin-bottom:4px;
+      color:#0f172a;
+    }
+    .radio{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-right:10px;
+      font-weight:600;
+      font-size:0.9rem;
+      color:#111827;
+      cursor:pointer;
+    }
+    .radio input{display:none}
+    .radio-custom{
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      border:2px solid #d1d5db;
+      background:#fff;
+      position:relative;
+      box-shadow:0 1px 2px rgba(15,23,42,0.12);
+      transition:all .18s ease;
+    }
+    .radio input:checked + .radio-custom{
+      background:conic-gradient(from 180deg,var(--accent),var(--accent-2),var(--accent));
+      border-color:transparent;
+      box-shadow:0 0 0 2px rgba(191,219,254,0.9),0 6px 12px rgba(37,99,235,0.4);
+    }
+    .radio-custom::after{
+      content:"";
+      position:absolute;
+      inset:3px;
+      border-radius:50%;
+      background:#f9fafb;
+      transition:opacity .15s ease;
+    }
+    .radio input:checked + .radio-custom::after{opacity:0.85}
+
+    /* Checkbox */
+    .checkbox{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      font-weight:600;
+      font-size:0.9rem;
+      margin-top:4px;
+      color:#111827;
+      cursor:pointer;
+    }
+    .checkbox input{display:none}
+    .checkbox-custom{
+      width:20px;
+      height:20px;
+      border-radius:7px;
+      border:2px solid #d1d5db;
+      background:#fff;
+      display:inline-block;
+      position:relative;
+      box-shadow:0 1px 2px rgba(15,23,42,0.12);
+      transition:all .2s ease;
+      flex-shrink:0;
+    }
+    .checkbox input:checked + .checkbox-custom{
+      background:linear-gradient(135deg,var(--accent),var(--success));
+      border-color:transparent;
+      box-shadow:0 0 0 2px rgba(187,247,208,0.85),0 6px 14px rgba(22,163,74,0.5);
+    }
+    .checkbox-custom::after{
+      content:"";
+      position:absolute;
+      top:3px;
+      left:6px;
+      width:5px;
+      height:10px;
+      border:solid #f9fafb;
+      border-width:0 2px 2px 0;
+      transform:rotate(45deg);
+      opacity:0;
+      transition:opacity .16s ease;
+    }
+    .checkbox input:checked + .checkbox-custom::after{opacity:1}
+
+    /* Buttons */
+    .form-actions{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      margin-top:10px;
+      align-items:center;
+    }
+    .btn{
+      padding:11px 18px;
+      border-radius:999px;
+      border:none;
+      font-weight:800;
+      cursor:pointer;
+      font-size:0.96rem;
+      color:#f9fafb;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 14px 30px rgba(37,99,235,0.5);
+      position:relative;
+      overflow:hidden;
+      transition:transform .16s ease,box-shadow .18s ease;
+    }
+    .btn::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent);
+      transition:left .55s ease;
+    }
+    .btn:hover{
+      transform:translateY(-2px) scale(1.01);
+      box-shadow:0 18px 36px rgba(37,99,235,0.65);
+    }
+    .btn:hover::before{left:100%}
+    .btn:active{
+      transform:translateY(0) scale(0.99);
+      box-shadow:0 10px 22px rgba(37,99,235,0.5);
+    }
+
+    .btn.ghost{
+      background:transparent;
+      color:var(--accent);
+      border:2px solid rgba(37,99,235,0.35);
+      box-shadow:none;
+    }
+    .btn.ghost::before{display:none}
+    .btn.ghost:hover{
+      background:rgba(255,255,255,0.96);
+      box-shadow:0 10px 22px rgba(15,23,42,0.25);
+    }
+
+    /* Footer */
+    .reg-footer{
+      padding:16px 0 20px;
+      text-align:center;
+      color:#e5e7eb;
+      font-size:0.86rem;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .reg-grid{
+        grid-template-columns:1fr;
+        gap:20px;
+      }
+      .row.two{grid-template-columns:1fr}
+      .intro-card{text-align:left}
+    }
+    @media (max-width:600px){
+      .container{width:calc(100% - 28px)}
+      .form-actions{justify-content:space-between}
+      .card{padding:18px 16px}
+    }
+
+    /* Print */
+    @media print{
+      body{background:#fff;color:#000}
+      .reg-header,.reg-footer{display:none}
+      .card{box-shadow:none;border:1px solid #000}
+      .btn,.btn.ghost{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="reg-header">
+    <div class="container">
+      <a href="#" class="brand">
+        <span class="logo">Sharath MN</span>
+        <span class="sub">Event / Course Registration</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="reg-hero">
+      <div class="container reg-grid">
+        <div class="intro-card card">
+          <h1>Register</h1>
+          <p class="muted">
+            Fill the form to register for the workshop / event.
+            Fields marked <span class="required">*</span> are mandatory.
+          </p>
+
+          <ul class="tips">
+            <li>Use a valid email — it will be used for communication.</li>
+            <li>Upload a small profile photo (optional).</li>
+            <li>Password must be at least 6 characters.</li>
+          </ul>
+        </div>
+
+        <form class="form-card card" action="#" method="post" enctype="multipart/form-data" novalidate>
+          <div class="field">
+            <input id="fullname" name="fullname" type="text" required autocomplete="name" placeholder=" " />
+            <label for="fullname">Full name <span class="required">*</span></label>
+            <p class="field-hint">As per college records</p>
+          </div>
+
+          <div class="field">
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder=" " />
+            <label for="email">Email <span class="required">*</span></label>
+            <p class="field-hint">example@domain.com</p>
+          </div>
+
+          <div class="row two">
+            <div class="field">
+              <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder=" " />
+              <label for="phone">Phone <span class="required">*</span></label>
+              <p class="field-hint">10 digits (no country code)</p>
+            </div>
+
+            <div class="field">
+              <input id="dob" name="dob" type="date" required />
+              <label for="dob">Date of Birth <span class="required">*</span></label>
+            </div>
+          </div>
+
+          <fieldset class="fieldset-inline">
+            <legend>Gender</legend>
+            <label class="radio">
+              <input type="radio" name="gender" value="male" checked>
+              <span class="radio-custom"></span>
+              Male
+            </label>
+            <label class="radio">
+              <input type="radio" name="gender" value="female">
+              <span class="radio-custom"></span>
+              Female
+            </label>
+            <label class="radio">
+              <input type="radio" name="gender" value="other">
+              <span class="radio-custom"></span>
+              Other
+            </label>
+          </fieldset>
+
+          <div class="row two">
+            <div class="field">
+              <input id="college" name="college" type="text" value="Adichunchanagiri Institute of Technology" required placeholder=" " />
+              <label for="college">College / Institute <span class="required">*</span></label>
+            </div>
+
+            <div class="field">
+              <input id="branch" name="branch" type="text" value="Computer Science &amp; Engineering" required placeholder=" " />
+              <label for="branch">Branch <span class="required">*</span></label>
+            </div>
+          </div>
+
+          <div class="row two">
+            <div class="field">
+              <select id="year" name="year" required>
+                <option value="">Select year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option selected>3rd Year (5th Sem)</option>
+                <option>4th Year</option>
+              </select>
+              <label for="year" class="select-label">Year</label>
+            </div>
+
+            <div class="field">
+              <select id="program" name="program" required>
+                <option value="">Choose program</option>
+                <option>Web Technologies Workshop</option>
+                <option>DSA Bootcamp</option>
+                <option>Internship Prep</option>
+              </select>
+              <label for="program" class="select-label">Program</label>
+            </div>
+          </div>
+
+          <div class="field file-field">
+            <input id="photo" name="photo" type="file" accept="image/*" />
+            <label for="photo">Upload Photo (optional)</label>
+            <p class="field-hint">JPG/PNG &lt; 2MB recommended</p>
+          </div>
+
+          <div class="row two">
+            <div class="field">
+              <input id="password" name="password" type="password" minlength="6" required placeholder=" " />
+              <label for="password">Password <span class="required">*</span></label>
+            </div>
+
+            <div class="field">
+              <input id="confirm" name="confirm" type="password" minlength="6" required placeholder=" " />
+              <label for="confirm">Confirm Password <span class="required">*</span></label>
+            </div>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" name="terms" required>
+            <span class="checkbox-custom"></span>
+            I agree to the <strong>terms &amp; code of conduct</strong>. <span class="required">*</span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn">Register</button>
+            <button type="reset" class="btn ghost">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="reg-footer">
+    <div class="container">
+      <p>© 2025 Sharath MN — Registration form (HTML &amp; CSS)</p>
+    </div>
+  </footer>
+</body>
+</html>
